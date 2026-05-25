@@ -1,0 +1,71 @@
+DOCUMENTAÇÃO - SISTEMA ACADÊMICO
+
+1. VISÃO GERAL
+
+Este projeto implementa um Sistema Acadêmico em Python usando Flask para
+interface web e SQLite/MySQL para persistência de dados.
+
+Funcionalidades: - Alunos - Professores - Disciplinas - Matrículas -
+Autenticação - Relatórios JSON e PDF
+
+2. ARQUITETURA
+
+Arquivos principais
+
+-   app.py → aplicação principal Flask
+-   db.py → acesso ao banco
+-   relatorios.py → geração de relatórios
+-   Sistema_Academico.py → sistema orientado a objetos
+-   Pessoa.py / Aluno.py / Professor.py / Disciplina.py
+-   schema.sql
+-   requirements.txt
+
+Templates
+
+base.html index.html login.html cadastro.html alunos.html
+professores.html disciplinas.html matriculas.html
+
+Arquivos estáticos
+
+static/style.css
+
+3. BANCO DE DADOS
+
+SQLite: sistema_academico.sqlite3
+
+Suporta MySQL via variáveis:
+
+MYSQL_HOST MYSQL_PORT MYSQL_USER MYSQL_PASSWORD MYSQL_DATABASE
+MYSQL_REQUIRED
+
+4. FUNCIONALIDADES
+
+Autenticação: /login /cadastro /logout
+
+Dashboard: /
+
+Relatórios: /relatorios/json /relatorios/pdf
+
+CRUD: /alunos /professores /disciplinas /matriculas
+
+5. CLASSES
+
+Pessoa: - nome - cpf
+
+Aluno: - matricula - curso - disciplinas
+
+Professor: - registro - area
+
+Disciplina: - codigo - carga_horaria
+
+SistemaAcademico: - cadastro - busca - matrícula - relatórios
+
+6. EXECUÇÃO
+
+pip install -r requirements.txt
+
+python app.py
+
+Acesso: http://127.0.0.1:5000/
+
+Login inicial: admin admin123
