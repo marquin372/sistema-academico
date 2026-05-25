@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sistema Academico{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='logo-academico.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='logo-academico.svg') }}" alt="">
+        <span>Sistema Academico</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('alunos') }}">Alunos</a>
+        <a href="{{ url_for('professores') }}">Professores</a>
+        <a href="{{ url_for('disciplinas') }}">Disciplinas</a>
+        <a href="{{ url_for('matriculas') }}">Matriculas</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <span class="user-pill">{{ session.get("usuario", "Usuario") }}</span>
+        <form class="logout-form" action="{{ url_for('logout') }}" method="post">
+          <button class="nav-button" type="submit">Sair</button>
+        </form>
+      </nav>
+    </header>
+
+    <main class="page">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="messages">
+            {% for category, message in messages %}
+              <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

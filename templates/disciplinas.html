@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cadastro de Disciplinas</h2>
+
+<form method="POST" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label">Nome</label>
+    <input type="text" class="form-control" name="nome" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Código</label>
+    <input type="text" class="form-control" name="codigo" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Carga Horária</label>
+    <input type="number" class="form-control" name="carga_horaria" required>
+  </div>
+  <button type="submit" class="btn btn-info">Cadastrar</button>
+</form>
+
+<h3>Lista de Disciplinas</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Código</th>
+      <th>Carga Horária</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for disc in disciplinas %}
+    <tr>
+      <td>{{ disc.nome }}</td>
+      <td>{{ disc.codigo }}</td>
+      <td>{{ disc.carga_horaria }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Boletim{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <div>
+    <p class="eyebrow">Desempenho</p>
+    <h1>Boletim</h1>
+    {% if aluno %}
+      <p class="database-note">{{ aluno.nome }} - {{ aluno.matricula }} - {{ aluno.curso }}</p>
+    {% endif %}
+  </div>
+  <form class="search-form" method="get">
+    <select name="aluno_id" required>
+      {% for item in alunos %}
+        <option value="{{ item.id }}" {% if aluno_id == item.id|string %}selected{% endif %}>
+          {{ item.nome }} - {{ item.matricula }}
+        </option>
+      {% endfor %}
+    </select>
+    <button type="submit">Ver boletim</button>
+  </form>
+</section>
+
+<section class="stats">
+  <article>
+    <span>{{ resumo.total }}</span>
+    <p>Disciplinas</p>
+  </article>
+  <article>
+    <span>{{ resumo.media_geral if resumo.media_geral is not none else '-' }}</span>
+    <p>Media geral</p>
+  </article>
+  <article>
+    <span>{{ resumo.aprovadas }}</span>
+    <p>Aprovadas</p>
+  </article>
+  <article>
+    <span>{{ resumo.pendentes }}</span>
+    <p>Pendentes</p>
+  </article>
+</section>
+
+<form class="panel" method="post">
+  <input type="hidden" name="aluno_id" value="{{ aluno_id }}">
+  <div class="panel-header">
+    <h2>Notas e frequencia</h2>
+    {% if disciplinas %}
+      <button type="submit">Salvar boletim</button>
+    {% endif %}
+  </div>
+  <div class="table-wrap">
+    <table class="boletim-table">
+      <thead>
+        <tr>
+          <th>Disciplina</th>
+          <th>Professor</th>
+          <th>Carga</th>
+          <th>Nota 1</th>
+          <th>Nota 2</th>
+          <th>Faltas</th>
+          <th>Media</th>
+          <th>Situacao</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in disciplinas %}
+          <tr>
+            <td>
+              <strong>{{ item.disciplina }}</strong>
+              <span class="table-note">{{ item.codigo }}</span>
+            </td>
+            <td>{{ item.professor }}</td>
+            <td>{{ item.carga_horaria }}h</td>
+            <td>
+              <input class="grade-input" name="nota1_{{ item.id }}" type="number" min="0" max="10" step="0.1" value="{{ item.nota1 if item.nota1 is not none else '' }}">
+            </td>
+            <td>
+              <input class="grade-input" name="nota2_{{ item.id }}" type="number" min="0" max="10" step="0.1" value="{{ item.nota2 if item.nota2 is not none else '' }}">
+            </td>
+            <td>
+              <input class="grade-input" name="faltas_{{ item.id }}" type="number" min="0" step="1" value="{{ item.faltas or 0 }}">
+            </td>
+            <td>{{ item.media if item.media is not none else '-' }}</td>
+            <td>
+              <span class="status-badge {{ item.situacao|lower|replace(' ', '-') }}">
+                {{ item.situacao }}
+              </span>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="empty">Nenhuma disciplina ativa para este aluno.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</form>
+{% endblock %}

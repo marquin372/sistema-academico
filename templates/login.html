@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Sistema Academico</title>
+    <link rel="icon" href="{{ url_for('static', filename='logo-academico.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-card">
+        <div class="login-brand">
+          <img src="{{ url_for('static', filename='logo-academico.svg') }}" alt="Sistema Academico">
+          <div>
+            <p class="eyebrow">Acesso restrito</p>
+            <h1>Sistema Academico</h1>
+          </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="messages">
+              {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form class="login-form" method="post">
+          <label>
+            Usuario
+            <input name="usuario" autocomplete="username" required autofocus>
+          </label>
+          <label>
+            Senha
+            <input name="senha" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <p class="auth-switch">
+          Ainda nao tem acesso?
+          <a href="{{ url_for('cadastro') }}">Criar cadastro</a>
+        </p>
+      </section>
+
+      <section class="login-visual" aria-hidden="true">
+        <span class="study-line line-one"></span>
+        <span class="study-line line-two"></span>
+        <span class="study-line line-three"></span>
+        <div class="floating-book">
+          <img src="{{ url_for('static', filename='logo-academico.svg') }}" alt="">
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

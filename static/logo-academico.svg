@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Sistema Academico">
+  <defs>
+    <linearGradient id="shield" x1="18" y1="12" x2="78" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22c55e"/>
+      <stop offset="0.52" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="#101114"/>
+  <path d="M48 10 82 25v22c0 21-13 33-34 41-21-8-34-20-34-41V25l34-15Z" fill="url(#shield)"/>
+  <path d="M25 37 48 25l23 12-23 12-23-12Z" fill="#f8fafc"/>
+  <path d="M34 45v13c0 6 28 6 28 0V45l-14 7-14-7Z" fill="#e5e7eb"/>
+  <path d="M70 39v18" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="70" cy="62" r="4" fill="#f8fafc"/>
+</svg>

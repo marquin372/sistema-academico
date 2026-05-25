@@ -1,0 +1,10 @@
+Relatório Acadêmico
+Total de alunos: 1
+Total de professores: 1
+Total de disciplinas: 1
+
+Professores:
+- M (R1) - Disciplinas: C1
+
+Disciplinas:
+- D (C1) - Professor: M - Alunos: A1
